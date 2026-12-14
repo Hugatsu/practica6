@@ -11,3 +11,8 @@ export async function getPersonajes() {
 
   return todos.filter((p) => p.crew?.id === 1 && p.bounty);
 }
+
+export async function getPersonaje(id){
+  const personajes = await getPersonajes();
+  return personajes.find((p) => p.id ===Number(id));
+}
